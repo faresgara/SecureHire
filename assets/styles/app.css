@@ -1,0 +1,65 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Design tokens: every page uses these names, never raw colour codes. */
+:root {
+    --sh-navy: #14213d;
+    --sh-blue: #1f5fa8;
+    --sh-blue-dark: #184b85;
+    --sh-surface: #f5f7fa;
+    --sh-border: #d9dfe8;
+    --sh-text: #1d2636;
+
+    --bs-font-sans-serif: "Inter", system-ui, sans-serif;
+    --bs-body-color: var(--sh-text);
+    --bs-border-color: var(--sh-border);
+    --bs-primary: var(--sh-blue);
+    --bs-primary-rgb: 31, 95, 168;
+    --bs-link-color-rgb: 31, 95, 168;
+    --bs-link-hover-color-rgb: 24, 75, 133;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--sh-navy);
+}
+
+:focus-visible {
+    outline: 3px solid var(--sh-blue);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--sh-blue);
+    --bs-btn-border-color: var(--sh-blue);
+    --bs-btn-hover-bg: var(--sh-blue-dark);
+    --bs-btn-hover-border-color: var(--sh-blue-dark);
+    --bs-btn-active-bg: var(--sh-blue-dark);
+    --bs-btn-active-border-color: var(--sh-blue-dark);
+}
+
+.site-navbar {
+    background-color: var(--sh-navy);
+}
+
+.site-navbar :focus-visible {
+    outline-color: #fff;
+}
+
+.site-footer {
+    background-color: var(--sh-surface);
+    border-top: 1px solid var(--sh-border);
+}
+
+.surface {
+    padding: 1.25rem;
+    background-color: var(--sh-surface);
+    border: 1px solid var(--sh-border);
+    border-radius: 0.5rem;
+}

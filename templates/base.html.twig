@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}SecureHire{% endblock %}</title>
+        <meta name="description" content="{% block description %}Book security audits from vetted researchers.{% endblock %}">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
+        {# CSS is loaded with <link>, never imported from JavaScript: the CSP would block it. #}
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('vendor/bootstrap/dist/css/bootstrap.min.css') }}">
+            <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% endblock %}
+        {# The import map is an inline script, so it carries the nonce announced in the CSP header. #}
+        {% block javascripts %}
+            {{ importmap('app', {nonce: csp_nonce('script')}) }}
+        {% endblock %}
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+        {% block header %}
+            {{ include('components/_navbar.html.twig') }}
+        {% endblock %}
+        <main id="main" class="flex-grow-1">
+            {% block body %}{% endblock %}
+        </main>
+        {% block footer %}
+            <footer class="site-footer py-4">
+                <div class="container small">SecureHire · Security audits, booked and delivered in one place</div>
+            </footer>
+        {% endblock %}
+    </body>
+</html>

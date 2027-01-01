@@ -1,0 +1,9 @@
+# Classic session-based CSRF tokens everywhere: a request without its token is always rejected.
+framework:
+    form:
+        csrf_protection:
+            enabled: true
+
+    csrf_protection:
+        enabled: true
+        stateless_token_ids: []

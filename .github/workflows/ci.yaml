@@ -1,0 +1,62 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    quality:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        services:
+            database:
+                image: mariadb:10.4
+                env:
+                    # Throwaway credentials: this database only exists during the run.
+                    MARIADB_ROOT_PASSWORD: ci
+                    MARIADB_DATABASE: securehire_test
+                    MARIADB_USER: securehire
+                    MARIADB_PASSWORD: ci
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -usecurehire -pci"
+                    --health-interval=5s
+                    --health-timeout=5s
+                    --health-retries=20
+
+        env:
+            APP_SECRET: ci-only-secret
+            DATABASE_URL: mysql://securehire:ci@127.0.0.1:3306/securehire?serverVersion=10.4.32-MariaDB&charset=utf8mb4
+
+        steps:
+            # Actions are pinned to a commit so a moved tag cannot change what runs here.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+              with:
+                  php-version: '8.2'
+                  extensions: ctype, gd, iconv, intl, mbstring, pdo_mysql
+                  coverage: none
+
+            - name: Install dependencies
+              run: composer install --no-interaction --no-progress
+
+            - name: Known vulnerabilities
+              run: composer audit
+
+            - name: Code style
+              run: composer cs
+
+            - name: Static analysis
+              run: composer stan
+
+            - name: Configuration and templates
+              run: composer lint
+
+            - name: Tests
+              run: composer test
