@@ -13,3 +13,6 @@ parameters:
         - tests
     symfony:
         containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    doctrine:
+        # Form-backed fields start empty; validation and the database refuse null.
+        allowNullablePropertyForRequiredField: true

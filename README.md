@@ -58,7 +58,15 @@ DATABASE_URL="mysql://securehire:YOUR_PASSWORD@127.0.0.1:3306/securehire?serverV
 
 Create `.env.test.local` with the same `DATABASE_URL` line. Symfony adds `_test` to the database name when the tests run.
 
-### 4. Start the application
+### 4. Create the tables and load the demo data
+
+```bash
+composer db:demo
+```
+
+This command erases the content of the `securehire` database before loading the demo data.
+
+### 5. Start the application
 
 ```bash
 mailpit
@@ -72,6 +80,21 @@ symfony serve
 
 - Application: the address printed by the command, usually http://127.0.0.1:8000
 - Emails sent by the application: http://127.0.0.1:8025
+
+## Demo accounts
+
+Every account uses the password `Demo-SecureHire-2027!`.
+
+| Role | Email |
+|---|---|
+| Administrator | `admin@securehire.test` |
+| Clients | `client1@securehire.test` to `client8@securehire.test` |
+| Approved researchers | `researcher1@securehire.test` to `researcher3@securehire.test` |
+| Pending researcher | `researcher4@securehire.test` |
+| Rejected researcher | `researcher5@securehire.test` |
+| Suspended researcher | `researcher6@securehire.test` |
+
+These people and companies are fictional. The password is public, so never load the demo data on a hosted site.
 
 ## Quality checks
 
