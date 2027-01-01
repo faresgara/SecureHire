@@ -1,0 +1,9 @@
+{% extends 'security/_layout.html.twig' %}
+
+{% block title %}Check your inbox · SecureHire{% endblock %}
+
+{% block card %}
+    <h1 class="h3">Check your inbox</h1>
+    <p>If this address can receive a message from us, it is on its way. The link inside works for one hour.</p>
+    <p class="mb-0">Nothing after a few minutes? Look in your spam folder, or <a href="{{ path('app_verify_email_resend') }}">get a new confirmation link</a>.</p>
+{% endblock %}

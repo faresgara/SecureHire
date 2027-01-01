@@ -1,0 +1,6 @@
+{% extends 'emails/_layout.html.twig' %}
+
+{% block content %}
+    <p>Someone tried to create a SecureHire account with this address, but you already have one. Nothing was changed.</p>
+    <p>If it was you, <a href="{{ url('app_login') }}">log in</a> or <a href="{{ url('app_forgot_password') }}">choose a new password</a>.</p>
+{% endblock %}

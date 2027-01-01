@@ -6,6 +6,7 @@ use App\Repository\UserRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\EquatableInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -13,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'users')]
 #[UniqueEntity('email', message: 'This email address is already used.')]
-class User implements UserInterface, PasswordAuthenticatedUserInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
 {
     public const ROLE_CLIENT = 'ROLE_CLIENT';
     public const ROLE_RESEARCHER = 'ROLE_RESEARCHER';
@@ -67,6 +68,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
+
+    /** Only set on the copy kept in the session, see __serialize(). */
+    private ?string $sessionPasswordFingerprint = null;
 
     public function __construct()
     {
@@ -218,6 +222,50 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    /**
+     * Compared on every request. When it returns false the user is logged out, so blocking an
+     * account, changing its roles or changing its password takes effect immediately.
+     */
+    public function isEqualTo(UserInterface $user): bool
+    {
+        return $user instanceof self
+            && $this->getUserIdentifier() === $user->getUserIdentifier()
+            && $this->getRoles() === $user->getRoles()
+            && $this->isActive === $user->isActive
+            && $this->passwordFingerprint() === $user->passwordFingerprint();
+    }
+
+    /**
+     * What the session stores: neither the password hash nor the 2FA secret.
+     *
+     * @return array{id: ?int, email: ?string, roles: list<string>, isActive: bool, password: string}
+     */
+    public function __serialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'email' => $this->email,
+            'roles' => $this->roles,
+            'isActive' => $this->isActive,
+            'password' => $this->passwordFingerprint(),
+        ];
+    }
+
+    /** @param array{id: ?int, email: ?string, roles: list<string>, isActive: bool, password: string} $data */
+    public function __unserialize(array $data): void
+    {
+        $this->id = $data['id'];
+        $this->email = $data['email'];
+        $this->roles = $data['roles'];
+        $this->isActive = $data['isActive'];
+        $this->sessionPasswordFingerprint = $data['password'];
+    }
+
+    private function passwordFingerprint(): string
+    {
+        return $this->sessionPasswordFingerprint ?? hash('sha256', (string) $this->password);
     }
 
     #[\Deprecated]

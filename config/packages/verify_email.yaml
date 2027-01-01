@@ -1,0 +1,3 @@
+symfonycasts_verify_email:
+    # Seconds: a link works for one hour
+    lifetime: 3600

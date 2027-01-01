@@ -20,6 +20,8 @@
     --bs-border-color: var(--sh-border);
     --bs-primary: var(--sh-blue);
     --bs-primary-rgb: 31, 95, 168;
+    --bs-link-color: var(--sh-blue);
+    --bs-link-hover-color: var(--sh-blue-dark);
     --bs-link-color-rgb: 31, 95, 168;
     --bs-link-hover-color-rgb: 24, 75, 133;
 }
@@ -62,4 +64,8 @@ h3 {
     background-color: var(--sh-surface);
     border: 1px solid var(--sh-border);
     border-radius: 0.5rem;
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--sh-blue);
 }

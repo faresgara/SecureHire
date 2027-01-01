@@ -1,0 +1,18 @@
+# Login attempts are limited separately, in security.yaml
+framework:
+    rate_limiter:
+        # Accounts created from one IP address
+        registration:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+        # Emails requested from one IP address (password reset, verification link)
+        email_request:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+        # Account emails sent to one address, whoever asks for them
+        email_recipient:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
