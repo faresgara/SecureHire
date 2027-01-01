@@ -1,0 +1,27 @@
+{% extends 'security/_layout.html.twig' %}
+
+{% block title %}Log in · SecureHire{% endblock %}
+
+{% block card %}
+    <h1 class="h3 mb-4">Log in</h1>
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+    <form method="post" action="{{ path('app_login') }}">
+        <div class="mb-3">
+            <label class="form-label" for="username">Work email</label>
+            <input class="form-control" type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="username" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" type="password" id="password" name="_password" autocomplete="current-password" required>
+        </div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button class="btn btn-primary w-100" type="submit">Log in</button>
+    </form>
+    <ul class="list-unstyled mt-4 mb-0">
+        <li><a href="{{ path('app_forgot_password') }}">Forgot your password?</a></li>
+        <li><a href="{{ path('app_verify_email_resend') }}">Get a new confirmation link</a></li>
+        <li><a href="{{ path('app_register') }}">Create an account</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container py-5">
+        <h1 class="h3 mb-4">My account</h1>
+        <div class="row g-4">
+            <div class="col-md-4 col-lg-3">
+                <nav class="nav nav-pills flex-md-column" aria-label="Account">
+                    {% for route, label in {app_account: 'Profile', app_account_password: 'Password'} %}
+                        {% set is_current = app.current_route == route %}
+                        <a class="nav-link{{ is_current ? ' active' }}" href="{{ path(route) }}"{{ is_current ? ' aria-current="page"' }}>{{ label }}</a>
+                    {% endfor %}
+                </nav>
+            </div>
+            <div class="col-md-8 col-lg-6">
+                {{ include('components/_flashes.html.twig') }}
+                {% block card %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

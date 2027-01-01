@@ -1,0 +1,13 @@
+{% extends 'security/_layout.html.twig' %}
+
+{% block title %}Create an account · SecureHire{% endblock %}
+
+{% block card %}
+    <h1 class="h3">Create an account</h1>
+    <p class="mb-4">For companies that want to book security audits.</p>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary w-100" type="submit">Create an account</button>
+    {{ form_end(form) }}
+    <p class="mt-4 mb-0">Already registered? <a href="{{ path('app_login') }}">Log in</a></p>
+{% endblock %}

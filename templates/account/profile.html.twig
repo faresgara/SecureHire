@@ -1,0 +1,14 @@
+{% extends 'account/_layout.html.twig' %}
+
+{% block title %}My profile · SecureHire{% endblock %}
+
+{% block card %}
+    <dl>
+        <dt>Email</dt>
+        <dd>{{ app.user.userIdentifier }}</dd>
+    </dl>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary" type="submit">Save changes</button>
+    {{ form_end(form) }}
+{% endblock %}

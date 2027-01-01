@@ -6,10 +6,24 @@
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
             <ul class="navbar-nav ms-auto">
-                {% set is_home = app.current_route == 'app_home' %}
-                <li class="nav-item">
-                    <a class="nav-link{{ is_home ? ' active' }}" href="{{ path('app_home') }}"{{ is_home ? ' aria-current="page"' }}>Home</a>
-                </li>
+                {% set links = app.user
+                    ? {app_home: 'Home', app_account: 'My account'}
+                    : {app_home: 'Home', app_login: 'Log in', app_register: 'Create an account'} %}
+                {% for route, label in links %}
+                    {% set is_current = app.current_route == route %}
+                    <li class="nav-item">
+                        <a class="nav-link{{ is_current ? ' active' }}" href="{{ path(route) }}"{{ is_current ? ' aria-current="page"' }}>{{ label }}</a>
+                    </li>
+                {% endfor %}
+                {% if app.user %}
+                    {# A form, not a link: another site must not be able to log the user out. #}
+                    <li class="nav-item">
+                        <form method="post" action="{{ path('app_logout') }}">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                            <button class="nav-link" type="submit">Log out</button>
+                        </form>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </div>
