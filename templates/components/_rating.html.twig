@@ -1,0 +1,6 @@
+{# rating: average or null; reviews: number of published reviews #}
+{% if reviews > 0 %}
+    <span class="rating">{{ ux_icon('lucide:star', {class: 'icon'}) }} <strong>{{ rating|number_format(1) }}</strong><span class="visually-hidden"> out of 5,</span> ({{ reviews }} {{ reviews == 1 ? 'review' : 'reviews' }})</span>
+{% else %}
+    <span class="rating">No reviews yet</span>
+{% endif %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ researcher.publicName }} · SecureHire{% endblock %}
+{% block description %}Profile of a security researcher reviewed by SecureHire.{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <div class="person">
+                <span class="tile-icon">{{ ux_icon('lucide:shield-check') }}</span>
+                <div>
+                    <h1 class="page-title mb-0">{{ researcher.publicName }}</h1>
+                    <p>Security researcher, application reviewed by SecureHire</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-8"><p class="reading mb-0">{{ researcher.bio|nl2br }}</p></div>
+                <div class="col-lg-4">
+                    <div class="panel">
+                        {% for title, text in {Skills: researcher.skills, Certifications: researcher.certifications}|filter(text => text) %}
+                            <h2 class="panel-title{{ loop.first ? '' : ' mt-4' }} mb-2">{{ title }}</h2>
+                            <ul class="tags">
+                                {% for tag in text|split(',')|map(tag => tag|trim)|filter(tag => tag) %}<li>{{ tag }}</li>{% endfor %}
+                            </ul>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <h2 class="block-title mt-5">Audits by {{ researcher.publicName }}</h2>
+            {% if offers is empty %}
+                {{ include('components/_empty_state.html.twig', {message: 'This researcher offers no audit at the moment.'}) }}
+            {% else %}
+                <div class="row g-4">
+                    {% for row in offers %}
+                        <div class="col-sm-6 col-lg-4">{{ include('components/_offer_card.html.twig', row) }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
