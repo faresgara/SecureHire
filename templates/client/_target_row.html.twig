@@ -1,0 +1,9 @@
+<div class="target-row" data-targets-target="row">
+    {{ form_errors(target) }}
+    <div class="row">
+        <div class="col-sm-4">{{ form_row(target.type) }}</div>
+        <div class="col-sm-8">{{ form_row(target.value) }}</div>
+    </div>
+    {{ form_row(target.notes) }}
+    <button class="btn btn-sm btn-outline-danger" type="button" data-action="targets#remove">Remove this target</button>
+</div>

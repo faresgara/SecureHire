@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cart · SecureHire{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <h1 class="page-title mb-4">Cart</h1>
+            {{ include('components/_flashes.html.twig') }}
+            {% for change in changes %}
+                <div class="alert alert-warning alert-icon" role="status">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} <div>{{ change }}</div></div>
+            {% endfor %}
+            {% if lines is empty %}
+                {{ include('components/_empty_state.html.twig', {message: 'Your cart is empty.'}) }}
+                <a class="btn btn-primary mt-4" href="{{ path('app_offer_index') }}">Browse the audits</a>
+            {% else %}
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <ul class="stack">
+                            {% for line in lines %}
+                                <li class="panel cart-line">
+                                    <img src="{{ path('app_media_cover', {id: line.offer.id}) }}" alt="" width="112" height="63">
+                                    <div class="cart-line-text">
+                                        <h2>{{ line.offer.title }}</h2>
+                                        {% if line.details and line.isReady %}
+                                            <p class="text-secondary">Starts {{ line.details.startDate|date('j F Y') }}, {{ line.details.scopes|length }} {{ line.details.scopes|length == 1 ? 'target' : 'targets' }}, {{ line.details.researcher ? line.details.researcher.publicName : 'any researcher' }}</p>
+                                        {% else %}
+                                            <p><span class="badge-soft badge-off">{{ ux_icon('lucide:circle-alert', {class: 'icon'}) }} {{ line.details ? 'Details to check' : 'Details missing' }}</span></p>
+                                        {% endif %}
+                                    </div>
+                                    <p class="cart-price">{{ line.offer.price|number_format(3, '.', ',') }} TND</p>
+                                    <div class="d-flex gap-2">
+                                        <a class="btn btn-sm {{ line.isReady ? 'btn-outline-secondary' : 'btn-primary' }}" href="{{ path('app_cart_line', {lineId: line.id}) }}">{{ line.isReady ? 'Edit' : 'Complete' }}<span class="visually-hidden"> {{ line.offer.title }}</span></a>
+                                        <form method="post" action="{{ path('app_cart_remove', {lineId: line.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">Remove<span class="visually-hidden"> {{ line.offer.title }}</span></button>
+                                        </form>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <form class="mt-3" method="post" action="{{ path('app_cart_clear') }}" data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Remove every audit from your cart?" data-confirm-label-value="Empty the cart">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                            <button class="btn btn-link px-0" type="submit">Empty the cart</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-4">
+                        <aside class="panel" aria-label="Total">
+                            <p class="mb-1">{{ lines|length }} {{ lines|length == 1 ? 'mission' : 'missions' }}</p>
+                            <p class="offer-price">{{ lines|reduce((sum, line) => sum + line.offer.price, 0)|number_format(3, '.', ',') }} TND</p>
+                            {% if lines|filter(line => not line.isReady) is empty %}
+                                <form method="post" action="{{ path('app_cart_book') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                                    <button class="btn btn-primary w-100" type="submit">Book {{ lines|length == 1 ? 'this mission' : 'these missions' }}</button>
+                                </form>
+                            {% else %}
+                                <p class="mb-0 text-secondary">Complete the details of each audit to book.</p>
+                            {% endif %}
+                        </aside>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {{ include('components/_confirm_modal.html.twig') }}
+{% endblock %}

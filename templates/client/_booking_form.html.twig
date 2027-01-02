@@ -1,0 +1,39 @@
+{# form: BookingType; submit: label of the button; back: address of the previous page #}
+{{ form_start(form) }}
+    {{ form_errors(form) }}
+    <section class="panel mb-4">
+        <h2 class="panel-title">When{{ form.researcher is defined ? ' and who' }}</h2>
+        <div class="row">
+            <div class="col-sm-6">{{ form_row(form.startDate) }}</div>
+            {% if form.researcher is defined %}<div class="col-sm-6">{{ form_row(form.researcher) }}</div>{% endif %}
+        </div>
+    </section>
+    <section class="panel mb-4" data-controller="targets">
+        <h2 class="panel-title">What may be tested</h2>
+        <p>The researcher tests these targets and nothing else.</p>
+        <dl class="format-list">
+            {% for name, example in {
+                URL: 'https://shop.example.com',
+                'IP address': '203.0.113.10, or a range such as 203.0.113.0/24',
+                Repository: 'https://git.example.com/team/project',
+                Application: 'com.example.app',
+            } %}
+                <div><dt>{{ name }}</dt><dd>{{ example }}</dd></div>
+            {% endfor %}
+        </dl>
+        {{ form_errors(form.scopes) }}
+        <div data-targets-target="list">
+            {% for target in form.scopes %}{{ include('client/_target_row.html.twig') }}{% endfor %}
+        </div>
+        <template data-targets-target="template">{{ include('client/_target_row.html.twig', {target: form.scopes.vars.prototype}) }}</template>
+        {% do form.scopes.setRendered %}
+        <button class="btn btn-outline-primary mt-3" type="button" data-action="targets#add">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add a target</button>
+    </section>
+    <section class="panel mb-4">
+        <h2 class="panel-title">Your authorisation</h2>
+        {{ form_row(form.authorizationAccepted, {row_attr: {class: 'mb-0'}}) }}
+    </section>
+    {{ form_rest(form) }}
+    <button class="btn btn-primary" type="submit">{{ submit }}</button>
+    <a class="btn btn-link" href="{{ back }}">Cancel</a>
+{{ form_end(form) }}

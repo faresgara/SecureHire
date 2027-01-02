@@ -567,7 +567,7 @@ h3 {
     letter-spacing: -0.02em;
 }
 
-.offer-summary dl div {
+.facts div {
     display: flex;
     gap: 1rem;
     justify-content: space-between;
@@ -575,12 +575,12 @@ h3 {
     border-top: 1px solid var(--sh-border);
 }
 
-.offer-summary dt {
+.facts dt {
     color: var(--sh-muted);
     font-weight: 400;
 }
 
-.offer-summary dd {
+.facts dd {
     margin: 0;
     font-weight: 600;
     text-align: right;
@@ -645,6 +645,131 @@ h3 {
     font-weight: 550;
     background-color: #e0ecf9;
     border-radius: 2rem;
+}
+
+/* Cart, booking and missions */
+.cart-count {
+    display: inline-block;
+    min-width: 1.35rem;
+    padding: 0 0.35rem;
+    color: var(--sh-navy-deep);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35rem;
+    text-align: center;
+    background-color: var(--sh-teal);
+    border-radius: 1rem;
+}
+
+.stack {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cart-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.cart-line img {
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+.cart-line-text {
+    flex: 1 1 11rem;
+    min-width: 0;
+}
+
+.cart-line h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.cart-line p {
+    margin: 0;
+}
+
+.cart-price {
+    color: var(--sh-navy);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.target-row {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--sh-border);
+}
+
+.target-value {
+    overflow-wrap: anywhere;
+}
+
+.format-list {
+    margin: 0 0 1.25rem;
+    font-size: 0.925rem;
+}
+
+.format-list div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+}
+
+.format-list dt {
+    flex: 0 0 6.5rem;
+    font-weight: 550;
+}
+
+.format-list dd {
+    margin: 0;
+    color: var(--sh-muted);
+    overflow-wrap: anywhere;
+}
+
+.status-filter {
+    --bs-nav-link-color: var(--sh-text);
+    --bs-nav-link-padding-y: 0.4rem;
+    --bs-nav-link-padding-x: 0.9rem;
+    --bs-nav-pills-border-radius: 2rem;
+    --bs-nav-pills-link-active-bg: var(--sh-blue);
+
+    flex-wrap: nowrap;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.finding + .finding {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sh-border);
+}
+
+.finding-head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.finding-head h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+@media (width < 576px) {
+    .format-list div {
+        display: block;
+        margin-bottom: 0.5rem;
+    }
 }
 
 /* Login, registration and password pages */

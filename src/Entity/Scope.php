@@ -4,12 +4,14 @@ namespace App\Entity;
 
 use App\Enum\ScopeType;
 use App\Repository\ScopeRepository;
+use App\Validator\ValidTarget;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /** One target the client allows the researcher to test. */
 #[ORM\Entity(repositoryClass: ScopeRepository::class)]
+#[ValidTarget]
 class Scope
 {
     #[ORM\Id]

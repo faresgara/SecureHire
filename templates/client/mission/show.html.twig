@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ mission.reference }} · SecureHire{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a href="{{ path('app_mission_index') }}">My missions</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ mission.reference }}</li>
+                </ol>
+            </nav>
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <h1 class="page-title mb-0">{{ mission.package.title }}</h1>
+                {{ include('components/_status_badge.html.twig', {status: mission.status}) }}
+            </div>
+            {{ include('components/_flashes.html.twig') }}
+            <div class="panel mb-4">{{ include('components/_mission_timeline.html.twig', {status: mission.status}) }}</div>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <section class="panel mb-4">
+                        <h2 class="panel-title">Targets</h2>
+                        <dl class="facts mb-0">
+                            {% for scope in mission.scopes %}
+                                <div>
+                                    <dt>{{ scope.type.label }}</dt>
+                                    {# Plain text, never a link: the address was typed by a user. #}
+                                    <dd class="target-value">{{ scope.value }}{% if scope.notes %}<br><span class="fw-normal text-secondary">{{ scope.notes|nl2br }}</span>{% endif %}</dd>
+                                </div>
+                            {% endfor %}
+                        </dl>
+                    </section>
+                    <section class="panel">
+                        <h2 class="panel-title">Findings</h2>
+                        {% for finding in findings %}
+                            <article class="finding">
+                                <div class="finding-head">
+                                    {{ include('components/_severity_badge.html.twig', {severity: finding.severity}) }}
+                                    <h3>{{ finding.title }}</h3>
+                                    <span class="text-nowrap">CVSS <strong>{{ finding.cvssScore }}</strong></span>
+                                </div>
+                                <p class="mt-3">{{ finding.description|nl2br }}</p>
+                                <p class="mb-0"><strong>What to do:</strong> {{ finding.recommendation|nl2br }}</p>
+                            </article>
+                        {% else %}
+                            <p class="mb-0">{{ mission.status.value in ['delivered', 'closed'] ? 'The researcher reported no weakness.' : 'The findings appear here once the report is delivered.' }}</p>
+                        {% endfor %}
+                    </section>
+                </div>
+                <div class="col-lg-4">
+                    <aside class="panel" aria-label="Summary">
+                        <dl class="facts">
+                            <div><dt>Reference</dt><dd>{{ mission.reference }}</dd></div>
+                            <div><dt>Booked on</dt><dd>{{ mission.createdAt|date('j M Y') }}</dd></div>
+                            <div><dt>Start</dt><dd>{{ mission.startDate|date('j M Y') }}</dd></div>
+                            <div><dt>End</dt><dd>{{ mission.endDate|date('j M Y') }}</dd></div>
+                            <div><dt>Researcher</dt><dd>{{ mission.researcher ? mission.researcher.publicName : 'Not assigned yet' }}</dd></div>
+                            <div><dt>Price</dt><dd>{{ mission.totalPrice|number_format(3, '.', ',') }} TND</dd></div>
+                        </dl>
+                        {% if mission.status.value == 'pending' %}
+                            <a class="btn btn-outline-primary w-100 mb-2" href="{{ path('app_mission_edit', {id: mission.id}) }}">Edit the mission</a>
+                        {% endif %}
+                        {# Hiding the button is only comfort: the server checks again. #}
+                        {% if workflow_can(mission, 'cancel') %}
+                            <form method="post" action="{{ path('app_mission_cancel', {id: mission.id}) }}" data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Cancel the mission {{ mission.reference }}? This cannot be undone." data-confirm-label-value="Cancel the mission">
+                                <input type="hidden" name="_token" value="{{ csrf_token('mission_cancel') }}">
+                                <button class="btn btn-outline-danger w-100" type="submit">Cancel the mission</button>
+                            </form>
+                        {% endif %}
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ include('components/_confirm_modal.html.twig') }}
+{% endblock %}

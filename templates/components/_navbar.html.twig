@@ -19,6 +19,17 @@
                             <a class="nav-link{{ in_admin ? ' active' }}" href="{{ path('admin_dashboard') }}">{{ ux_icon('lucide:layout-dashboard', {class: 'icon'}) }} Administration</a>
                         </li>
                     {% endif %}
+                    {% if is_granted('ROLE_CLIENT') %}
+                        {% set in_missions = (app.current_route ?? '') starts with 'app_mission_' %}
+                        {% set in_cart = (app.current_route ?? '') starts with 'app_cart' %}
+                        {% set count = cart_count() %}
+                        <li class="nav-item">
+                            <a class="nav-link{{ in_missions ? ' active' }}" href="{{ path('app_mission_index') }}"{{ in_missions ? ' aria-current="true"' }}>{{ ux_icon('lucide:clipboard-list', {class: 'icon'}) }} My missions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link{{ in_cart ? ' active' }}" href="{{ path('app_cart') }}"{{ in_cart ? ' aria-current="true"' }}>{{ ux_icon('lucide:shopping-cart', {class: 'icon'}) }} Cart{% if count > 0 %} <span class="cart-count">{{ count }}<span class="visually-hidden"> {{ count == 1 ? 'audit' : 'audits' }}</span></span>{% endif %}</a>
+                        </li>
+                    {% endif %}
                     <li class="nav-item dropdown">
                         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">{{ ux_icon('lucide:user', {class: 'icon'}) }} {{ app.user.firstName }}</button>
                         <div class="dropdown-menu dropdown-menu-end">

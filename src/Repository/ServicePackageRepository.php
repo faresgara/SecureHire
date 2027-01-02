@@ -106,6 +106,27 @@ final class ServicePackageRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    /**
+     * @param list<int> $ids
+     *
+     * @return array<int, ServicePackage> Indexed by id, without the hidden ones
+     */
+    public function findVisibleByIds(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        return $this->createQueryBuilder('p', 'p.id')
+            ->addSelect('c')
+            ->join('p.category', 'c')
+            ->where('p.isActive = true')
+            ->andWhere('p.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
+
     /** @return list<CatalogueRow> */
     public function findVisibleByResearcher(Researcher $researcher): array
     {

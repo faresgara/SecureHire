@@ -1,0 +1,31 @@
+# The life of a mission. Any change that is not listed here is impossible.
+# Extra conditions are in src/EventSubscriber/MissionGuardSubscriber.php
+framework:
+    workflows:
+        mission:
+            type: state_machine
+            marking_store:
+                type: method
+                property: status
+            supports: App\Entity\Engagement
+            initial_marking: pending
+            places: [pending, accepted, in_progress, delivered, closed, cancelled]
+            transitions:
+                accept:
+                    from: pending
+                    to: accepted
+                decline:
+                    from: pending
+                    to: pending
+                start:
+                    from: accepted
+                    to: in_progress
+                deliver:
+                    from: in_progress
+                    to: delivered
+                close:
+                    from: delivered
+                    to: closed
+                cancel:
+                    from: [pending, accepted]
+                    to: cancelled
