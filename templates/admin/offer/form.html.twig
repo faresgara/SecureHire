@@ -7,17 +7,40 @@
 {% block heading %}{{ offer.id ? 'Edit an offer' : 'Add an offer' }}{% endblock %}
 
 {% block content %}
-    <div class="form-column">
-        {% if offer.id %}
-            <div class="surface mb-4">
-                <img class="img-fluid rounded mb-3" src="{{ path('app_media_cover', {id: offer.id}) }}" alt="Current cover image">
-                <a href="{{ path('app_media_brochure', {id: offer.id}) }}">Download the current brochure</a>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <section class="panel">
+                    <h2 class="panel-title">Details</h2>
+                    {{ form_row(form.title) }}
+                    {{ form_row(form.category) }}
+                    {{ form_row(form.description) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(form.price) }}</div>
+                        <div class="col-sm-6">{{ form_row(form.durationDays) }}</div>
+                    </div>
+                    {{ form_row(form.isActive) }}
+                </section>
             </div>
-        {% endif %}
-        {{ form_start(form) }}
-            {{ form_widget(form) }}
+            <div class="col-lg-5">
+                <section class="panel">
+                    <h2 class="panel-title">Files</h2>
+                    {% if offer.id %}
+                        <img class="img-fluid rounded mb-3" src="{{ path('app_media_cover', {id: offer.id}) }}" alt="Current cover image">
+                    {% endif %}
+                    {{ form_row(form.imageFile) }}
+                    {{ form_row(form.brochureFile) }}
+                    {% if offer.id %}
+                        <a href="{{ path('app_media_brochure', {id: offer.id}) }}">{{ ux_icon('lucide:download', {class: 'icon'}) }} Download the current brochure</a>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+        {{ form_rest(form) }}
+        <div class="mt-4">
             <button class="btn btn-primary" type="submit">Save</button>
             <a class="btn btn-link" href="{{ path('admin_offer_index') }}">Cancel</a>
-        {{ form_end(form) }}
-    </div>
+        </div>
+    {{ form_end(form) }}
 {% endblock %}

@@ -1,5 +1,8 @@
 {% for type, messages in app.flashes %}
     {% for message in messages %}
-        <div class="alert alert-{{ type }}" role="{{ type == 'danger' ? 'alert' : 'status' }}">{{ message }}</div>
+        <div class="alert alert-{{ type }} alert-icon" role="{{ type == 'danger' ? 'alert' : 'status' }}">
+            {{ ux_icon(type == 'success' ? 'lucide:circle-check' : 'lucide:circle-alert', {class: 'icon'}) }}
+            <div>{{ message }}</div>
+        </div>
     {% endfor %}
 {% endfor %}

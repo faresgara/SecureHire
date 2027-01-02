@@ -1,0 +1,386 @@
+.preview .timeline {
+    margin: 1.5rem 0;
+}
+
+/* Opening section */
+.hero {
+    overflow: hidden;
+    padding: 5rem 0 6rem;
+    color: var(--sh-on-navy);
+    background:
+        radial-gradient(48rem 32rem at 82% 30%, rgb(31 95 168 / 50%), transparent 70%),
+        var(--sh-navy-deep);
+}
+
+.hero h1 {
+    max-width: 13ch;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.hero-lead {
+    max-width: 33rem;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.hero :focus-visible,
+.closing :focus-visible {
+    outline-color: var(--sh-teal);
+}
+
+/* Example mission */
+.preview {
+    max-width: 34rem;
+    margin: 0 0 0 auto;
+    padding: 1.5rem;
+    color: var(--sh-text);
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2rem 4rem rgb(0 0 0 / 40%);
+}
+
+.preview p {
+    margin: 0;
+}
+
+.preview-head,
+.preview-report {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.preview-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.preview-title {
+    color: var(--sh-navy);
+    font-weight: 650;
+}
+
+.preview-meta,
+.preview figcaption {
+    color: #5a667b;
+    font-size: 0.85rem;
+}
+
+.preview-match {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--sh-teal-dark);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.preview-findings {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.preview-findings li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.7rem 0;
+    font-size: 0.925rem;
+    border-top: 1px solid var(--sh-border);
+}
+
+.preview-finding {
+    flex: 1;
+    min-width: 0;
+}
+
+.preview-score {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.preview-report {
+    margin: 0.5rem 0 1rem;
+    padding: 0.9rem;
+    background-color: var(--sh-surface);
+    border-radius: 0.6rem;
+}
+
+.preview-file {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--sh-blue);
+}
+
+.preview-hash {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.preview-match {
+    margin-left: auto;
+}
+
+/* Sections */
+.section {
+    padding: 6rem 0;
+    scroll-margin-top: 1rem;
+}
+
+.section-tinted {
+    background-color: var(--sh-surface);
+}
+
+.section-title,
+.closing h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+}
+
+.section-lead {
+    max-width: 36rem;
+    color: #4a566b;
+    font-size: 1.125rem;
+}
+
+.section h3 {
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+/* Steps, joined by a line */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    position: relative;
+}
+
+.step:not(:last-child)::before {
+    position: absolute;
+    top: 1.75rem;
+    left: 4.5rem;
+    width: calc(100% - 3.5rem);
+    height: 2px;
+    background-color: var(--sh-border);
+    content: "";
+}
+
+.step-icon {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--sh-teal);
+    font-size: 1.5rem;
+    background-color: var(--sh-navy);
+    border-radius: 1rem;
+    place-items: center;
+}
+
+.step p,
+.commitment p {
+    margin: 0;
+    color: #4a566b;
+}
+
+/* Access rights */
+.access-table {
+    background-color: #fff;
+    border: 1px solid var(--sh-border);
+    border-radius: 0.9rem;
+}
+
+.access-table th,
+.access-table td {
+    padding: 1.1rem 1rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.access-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.access-table tbody th {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.access-yes,
+.access-no {
+    display: inline-grid;
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.1rem;
+    border-radius: 50%;
+    place-items: center;
+}
+
+.access-yes {
+    color: var(--sh-teal-dark);
+    background-color: #dcf7f2;
+}
+
+.access-no {
+    color: #5a667b;
+    background-color: #e9edf3;
+}
+
+/* Commitments: the fingerprint leads, the others follow */
+.commitments {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 2.5rem 3rem;
+    margin-top: 3.5rem;
+}
+
+.commitment:first-child {
+    display: flex;
+    flex-direction: column;
+    grid-row: span 2;
+    justify-content: flex-end;
+    padding: 2rem;
+    background-color: var(--sh-navy);
+    border-radius: 1rem;
+}
+
+.commitment:first-child h3 {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.commitment:first-child p {
+    color: var(--sh-on-navy);
+}
+
+.commitment-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 1rem;
+    color: var(--sh-teal-dark);
+}
+
+.commitment:first-child .commitment-icon {
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: auto;
+    color: var(--sh-teal);
+}
+
+.closing {
+    padding: 5rem 0;
+    color: var(--sh-on-navy);
+    background-color: var(--sh-navy);
+    text-align: center;
+}
+
+.closing h2 {
+    color: #fff;
+}
+
+.closing p {
+    margin-bottom: 1.75rem;
+    font-size: 1.125rem;
+}
+
+@media (width < 992px) {
+    .hero {
+        padding: 3.5rem 0 4rem;
+    }
+
+    .preview {
+        margin: 0 auto;
+    }
+
+    .section {
+        padding: 4rem 0;
+    }
+
+    .steps,
+    .commitments {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .step::before {
+        display: none;
+    }
+
+    .commitment:first-child {
+        grid-row: auto;
+        grid-column: span 2;
+    }
+
+    .commitment:first-child .commitment-icon {
+        width: 4rem;
+        height: 4rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (width < 576px) {
+    /* Fits the five columns without scrolling. */
+    .access-table th,
+    .access-table td {
+        padding: 0.8rem 0.25rem;
+        font-size: 0.72rem;
+        white-space: normal;
+    }
+
+    .access-table tbody th {
+        padding-left: 0.75rem;
+        white-space: normal;
+    }
+
+    .preview {
+        padding: 1rem;
+    }
+
+    .steps,
+    .commitments {
+        grid-template-columns: 1fr;
+    }
+
+    .commitment:first-child {
+        grid-column: auto;
+    }
+}
+
+/* Soft appearance on scroll, without JavaScript. Browsers that lack it simply show the content. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .step,
+        .access-table,
+        .commitment {
+            animation: appear linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+}

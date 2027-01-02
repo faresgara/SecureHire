@@ -3,12 +3,14 @@
 {% block title %}My profile · SecureHire{% endblock %}
 
 {% block card %}
-    <dl>
-        <dt>Email</dt>
-        <dd>{{ app.user.userIdentifier }}</dd>
-    </dl>
+    <h2 class="panel-title">Profile</h2>
     {{ form_start(form) }}
-        {{ form_widget(form) }}
+        {{ form_errors(form) }}
+        <div class="row">
+            <div class="col-sm-6">{{ form_row(form.firstName) }}</div>
+            <div class="col-sm-6">{{ form_row(form.lastName) }}</div>
+        </div>
+        {{ form_rest(form) }}
         <button class="btn btn-primary" type="submit">Save changes</button>
     {{ form_end(form) }}
 {% endblock %}

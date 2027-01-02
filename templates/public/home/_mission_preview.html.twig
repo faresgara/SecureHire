@@ -1,0 +1,35 @@
+{# Illustration of the mission page, with invented data: it is labelled as an example. #}
+{% set delivered = enum('App\\Enum\\EngagementStatus').Delivered %}
+{% set severity = enum('App\\Enum\\Severity') %}
+<figure class="preview">
+    <div class="preview-head">
+        <div>
+            <p class="preview-title">Web application audit</p>
+            <p class="preview-meta">shop.example.com</p>
+        </div>
+        {{ include('components/_status_badge.html.twig', {status: delivered}) }}
+    </div>
+    {{ include('components/_mission_timeline.html.twig', {status: delivered}) }}
+    <ul class="preview-findings">
+        {% for finding in [
+            {severity: severity.Critical, title: 'SQL injection in the search form', score: '9.8'},
+            {severity: severity.High, title: 'Orders of other customers visible', score: '7.5'},
+            {severity: severity.Medium, title: 'Session still valid after logout', score: '5.4'},
+        ] %}
+            <li>
+                {{ include('components/_severity_badge.html.twig', {severity: finding.severity}) }}
+                <span class="preview-finding">{{ finding.title }}</span>
+                <span class="preview-score">{{ finding.score }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="preview-report">
+        {{ ux_icon('lucide:file-text', {class: 'preview-file'}) }}
+        <div>
+            <p class="preview-title">audit-report.pdf</p>
+            <p class="preview-meta preview-hash">SHA-256 4e1f 9a07 c3d2 58b6 …</p>
+        </div>
+        <span class="preview-match">{{ ux_icon('lucide:fingerprint') }} Verified</span>
+    </div>
+    <figcaption>Example of a mission, with fictional data</figcaption>
+</figure>

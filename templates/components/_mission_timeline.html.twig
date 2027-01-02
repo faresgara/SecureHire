@@ -1,0 +1,13 @@
+{# status: App\Enum\EngagementStatus. A cancelled mission has left the timeline, so it gets a sentence instead. #}
+{% if status.value == 'cancelled' %}
+    <p class="timeline-cancelled">{{ ux_icon('lucide:ban', {class: 'icon'}) }} This mission was cancelled.</p>
+{% else %}
+    {% set steps = enum_cases('App\\Enum\\EngagementStatus')|filter(step => step.value != 'cancelled') %}
+    {% set reached = true %}
+    <ol class="timeline">
+        {% for step in steps %}
+            <li class="{{ reached ? 'done' }}"{{ step == status ? ' aria-current="step"' }}>{{ step.label }}</li>
+            {% if step == status %}{% set reached = false %}{% endif %}
+        {% endfor %}
+    </ol>
+{% endif %}

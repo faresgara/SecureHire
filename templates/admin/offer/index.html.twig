@@ -1,10 +1,10 @@
 {% extends 'admin/_layout.html.twig' %}
 
 {% block heading %}Offers{% endblock %}
-{% block actions %}<a class="btn btn-primary" href="{{ path('admin_offer_new') }}">Add an offer</a>{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_offer_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add an offer</a>{% endblock %}
 
 {% block content %}
-    <form class="row g-2 mb-4" method="get" role="search">
+    <form class="panel filters row g-3" method="get" role="search">
         <div class="col-md-4">
             <label class="form-label" for="q">Title</label>
             <input class="form-control" type="search" id="q" name="q" value="{{ search }}" maxlength="150">
@@ -27,15 +27,15 @@
             </select>
         </div>
         <div class="col-md-2 d-flex align-items-end">
-            <button class="btn btn-outline-secondary w-100" type="submit">Filter</button>
+            <button class="btn btn-outline-secondary w-100" type="submit">{{ ux_icon('lucide:search', {class: 'icon'}) }} Filter</button>
         </div>
     </form>
 
     {% if offers|length == 0 %}
         {{ include('components/_empty_state.html.twig', {message: 'No offer matches these filters.'}) }}
     {% else %}
-        <div class="table-responsive">
-            <table class="table align-middle">
+        <div class="panel panel-flush table-responsive">
+            <table class="table data-table">
                 <thead>
                     <tr>
                         <th scope="col">Offer</th><th scope="col">Category</th><th scope="col" class="text-end">Price</th>
@@ -54,7 +54,7 @@
                             <td>{{ offer.category.name }}</td>
                             <td class="text-end text-nowrap">{{ offer.price|number_format(3, '.', ',') }} TND</td>
                             <td class="text-end">{{ offer.durationDays }}</td>
-                            <td><span class="badge {{ offer.active ? 'text-bg-primary' : 'text-bg-secondary' }}">{{ offer.active ? 'Visible' : 'Hidden' }}</span></td>
+                            <td><span class="badge-soft {{ offer.active ? 'badge-on' : 'badge-off' }}">{{ ux_icon(offer.active ? 'lucide:eye' : 'lucide:eye-off', {class: 'icon'}) }} {{ offer.active ? 'Visible' : 'Hidden' }}</span></td>
                             <td>
                                 <div class="d-flex gap-2 justify-content-end">
                                     <a class="btn btn-sm btn-outline-secondary" href="{{ path('admin_offer_edit', {id: offer.id}) }}">Edit</a>

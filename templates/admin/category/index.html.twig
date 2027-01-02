@@ -1,14 +1,14 @@
 {% extends 'admin/_layout.html.twig' %}
 
 {% block heading %}Categories{% endblock %}
-{% block actions %}<a class="btn btn-primary" href="{{ path('admin_category_new') }}">Add a category</a>{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_category_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add a category</a>{% endblock %}
 
 {% block content %}
     {% if categories|length == 0 %}
         {{ include('components/_empty_state.html.twig', {message: 'There are no categories yet.'}) }}
     {% else %}
-        <div class="table-responsive">
-            <table class="table align-middle">
+        <div class="panel panel-flush table-responsive">
+            <table class="table data-table">
                 <thead>
                     <tr><th scope="col">Name</th><th scope="col">URL name</th><th scope="col">Offers</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
                 </thead>
@@ -16,7 +16,7 @@
                     {% for row in categories %}
                         <tr>
                             <td class="fw-semibold">{{ row.category.name }}</td>
-                            <td>{{ row.category.slug }}</td>
+                            <td><code>{{ row.category.slug }}</code></td>
                             <td><a href="{{ path('admin_offer_index', {category: row.category.id}) }}">{{ row.offers }}</a></td>
                             <td>
                                 <div class="d-flex gap-2 justify-content-end">

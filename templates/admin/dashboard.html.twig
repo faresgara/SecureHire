@@ -3,18 +3,17 @@
 {% block breadcrumb %}{% endblock %}
 {% block heading %}Dashboard{% endblock %}
 
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_offer_new') }}">{{ ux_icon('lucide:plus', {class: 'icon'}) }} Add an offer</a>{% endblock %}
+
 {% block content %}
     <div class="row g-3">
         {% for card in [
-            {label: 'Active offers', value: active_offers, url: path('admin_offer_index', {status: 'active'})},
-            {label: 'Inactive offers', value: inactive_offers, url: path('admin_offer_index', {status: 'inactive'})},
-            {label: 'Categories', value: categories, url: path('admin_category_index')},
+            {label: 'Visible offers', icon: 'eye', value: active_offers, url: path('admin_offer_index', {status: 'active'})},
+            {label: 'Hidden offers', icon: 'eye-off', value: inactive_offers, url: path('admin_offer_index', {status: 'inactive'})},
+            {label: 'Categories', icon: 'folder', value: categories, url: path('admin_category_index')},
         ] %}
             <div class="col-sm-6 col-xl-4">
-                <div class="surface h-100 position-relative">
-                    <p class="fs-2 fw-semibold mb-0">{{ card.value }}</p>
-                    <a class="stretched-link" href="{{ card.url }}">{{ card.label }}</a>
-                </div>
+                {{ include('components/_stat_card.html.twig', card) }}
             </div>
         {% endfor %}
     </div>
