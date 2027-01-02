@@ -1,0 +1,21 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block breadcrumb %}{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="row g-3">
+        {% for card in [
+            {label: 'Active offers', value: active_offers, url: path('admin_offer_index', {status: 'active'})},
+            {label: 'Inactive offers', value: inactive_offers, url: path('admin_offer_index', {status: 'inactive'})},
+            {label: 'Categories', value: categories, url: path('admin_category_index')},
+        ] %}
+            <div class="col-sm-6 col-xl-4">
+                <div class="surface h-100 position-relative">
+                    <p class="fs-2 fw-semibold mb-0">{{ card.value }}</p>
+                    <a class="stretched-link" href="{{ card.url }}">{{ card.label }}</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

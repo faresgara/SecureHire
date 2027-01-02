@@ -1,0 +1,23 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block breadcrumb %}
+    {{ parent() }}
+    <li class="breadcrumb-item"><a href="{{ path('admin_offer_index') }}">Offers</a></li>
+{% endblock %}
+{% block heading %}{{ offer.id ? 'Edit an offer' : 'Add an offer' }}{% endblock %}
+
+{% block content %}
+    <div class="form-column">
+        {% if offer.id %}
+            <div class="surface mb-4">
+                <img class="img-fluid rounded mb-3" src="{{ path('app_media_cover', {id: offer.id}) }}" alt="Current cover image">
+                <a href="{{ path('app_media_brochure', {id: offer.id}) }}">Download the current brochure</a>
+            </div>
+        {% endif %}
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-link" href="{{ path('admin_offer_index') }}">Cancel</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

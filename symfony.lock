@@ -59,6 +59,9 @@
             "./.php-cs-fixer.dist.php"
         ]
     },
+    "knplabs/knp-paginator-bundle": {
+        "version": "v6.13.0"
+    },
     "nelmio/security-bundle": {
         "version": "3.9",
         "recipe": {

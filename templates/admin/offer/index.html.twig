@@ -1,0 +1,78 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block heading %}Offers{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_offer_new') }}">Add an offer</a>{% endblock %}
+
+{% block content %}
+    <form class="row g-2 mb-4" method="get" role="search">
+        <div class="col-md-4">
+            <label class="form-label" for="q">Title</label>
+            <input class="form-control" type="search" id="q" name="q" value="{{ search }}" maxlength="150">
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="category">Category</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}"{{ category.id == category_id ? ' selected' }}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="status">Visibility</label>
+            <select class="form-select" id="status" name="status">
+                <option value="">All offers</option>
+                <option value="active"{{ active is same as(true) ? ' selected' }}>Visible</option>
+                <option value="inactive"{{ active is same as(false) ? ' selected' }}>Hidden</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-outline-secondary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    {% if offers|length == 0 %}
+        {{ include('components/_empty_state.html.twig', {message: 'No offer matches these filters.'}) }}
+    {% else %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Offer</th><th scope="col">Category</th><th scope="col" class="text-end">Price</th>
+                        <th scope="col" class="text-end">Days</th><th scope="col">Visibility</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for offer in offers %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img class="cover-thumb" src="{{ path('app_media_cover', {id: offer.id}) }}" alt="" width="80" height="45" loading="lazy">
+                                    <span class="fw-semibold">{{ offer.title }}</span>
+                                </div>
+                            </td>
+                            <td>{{ offer.category.name }}</td>
+                            <td class="text-end text-nowrap">{{ offer.price|number_format(3, '.', ',') }} TND</td>
+                            <td class="text-end">{{ offer.durationDays }}</td>
+                            <td><span class="badge {{ offer.active ? 'text-bg-primary' : 'text-bg-secondary' }}">{{ offer.active ? 'Visible' : 'Hidden' }}</span></td>
+                            <td>
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('admin_offer_edit', {id: offer.id}) }}">Edit</a>
+                                    <form method="post" action="{{ path('admin_offer_toggle', {id: offer.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('offer_toggle') }}">
+                                        <button class="btn btn-sm btn-outline-secondary" type="submit">{{ offer.active ? 'Deactivate' : 'Activate' }}</button>
+                                    </form>
+                                    <form method="post" action="{{ path('admin_offer_delete', {id: offer.id}) }}" data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Delete the offer “{{ offer.title }}” and its files?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('offer_delete') }}">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ knp_pagination_render(offers) }}
+    {% endif %}
+{% endblock %}

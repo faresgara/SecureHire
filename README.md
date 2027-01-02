@@ -64,7 +64,7 @@ Create `.env.test.local` with the same `DATABASE_URL` line. Symfony adds `_test`
 composer db:demo
 ```
 
-Run it again after pulling changes that modify the database. It erases the content of the `securehire` database before loading the demo data.
+Run it again after pulling changes that modify the database. It erases the content of the `securehire` database and the uploaded files in `storage/` before loading the demo data.
 
 ### 5. Start the application
 

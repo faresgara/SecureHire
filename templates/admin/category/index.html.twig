@@ -1,0 +1,37 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block heading %}Categories{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ path('admin_category_new') }}">Add a category</a>{% endblock %}
+
+{% block content %}
+    {% if categories|length == 0 %}
+        {{ include('components/_empty_state.html.twig', {message: 'There are no categories yet.'}) }}
+    {% else %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">URL name</th><th scope="col">Offers</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                <tbody>
+                    {% for row in categories %}
+                        <tr>
+                            <td class="fw-semibold">{{ row.category.name }}</td>
+                            <td>{{ row.category.slug }}</td>
+                            <td><a href="{{ path('admin_offer_index', {category: row.category.id}) }}">{{ row.offers }}</a></td>
+                            <td>
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('admin_category_edit', {id: row.category.id}) }}">Edit</a>
+                                    <form method="post" action="{{ path('admin_category_delete', {id: row.category.id}) }}" data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Delete the category “{{ row.category.name }}”?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('category_delete') }}">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {{ knp_pagination_render(categories) }}
+    {% endif %}
+{% endblock %}
