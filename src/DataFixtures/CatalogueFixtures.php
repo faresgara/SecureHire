@@ -96,7 +96,7 @@ final class CatalogueFixtures extends Fixture implements DependentFixtureInterfa
             $user->setIsActive(ResearcherStatus::Approved === $status);
 
             $researcher = (new Researcher($user))
-                ->setBio(sprintf('%s is a security researcher. Main areas: %s.', $user->getFullName(), lcfirst($skills)))
+                ->setBio(sprintf('%s is a security researcher. Main areas: %s.', $user->getFirstName(), lcfirst($skills)))
                 ->setSkills($skills)
                 ->setCertifications($certifications)
                 ->setCvFilename($this->storage->storePdf($this->sample('cv.pdf'), StorageFolder::Cvs)->filename)

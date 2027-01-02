@@ -58,10 +58,11 @@ final class ComponentsTest extends KernelTestCase
             ->setDurationDays(1)
             ->setCategory((new Category())->setName('Web'));
         (new \ReflectionProperty($offer, 'id'))->setValue($offer, 7);
-        $card = $this->renderComponent('_offer_card', ['offer' => $offer, 'url' => '/offers/7']);
+        $card = $this->renderComponent('_offer_card', ['offer' => $offer, 'rating' => '4.5000', 'reviews' => 2]);
 
         self::assertCount(0, $card->filter('script'));
         self::assertSame('<script>alert(1)</script>', $card->filter('h3')->text());
+        self::assertStringContainsString('4.5 out of 5, (2 reviews)', $card->text());
         self::assertStringContainsString('1,500.500 TND', $card->text());
         self::assertStringEndsWith('1 day', $card->text());
     }

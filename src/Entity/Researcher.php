@@ -64,6 +64,12 @@ class Researcher
         return $this->user;
     }
 
+    /** "Ines G.": the only name visitors see, because security researchers can be targeted. */
+    public function getPublicName(): string
+    {
+        return sprintf('%s %s.', $this->user->getFirstName(), mb_strtoupper(mb_substr((string) $this->user->getLastName(), 0, 1)));
+    }
+
     public function getBio(): ?string
     {
         return $this->bio;

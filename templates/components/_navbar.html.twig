@@ -7,6 +7,8 @@
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
             <ul class="navbar-nav me-auto">
+                {% set in_offers = (app.current_route ?? '') starts with 'app_offer_' %}
+                <li class="nav-item"><a class="nav-link{{ in_offers ? ' active' }}" href="{{ path('app_offer_index') }}"{{ in_offers ? ' aria-current="true"' }}>Audits</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}#how-it-works">How it works</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}#security">Security</a></li>
             </ul>

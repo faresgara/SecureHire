@@ -1,9 +1,10 @@
-{# offer: App\Entity\ServicePackage; url: address of the offer page #}
+{# offer: App\Entity\ServicePackage; rating: average or null; reviews: number of published reviews #}
 <article class="offer-card">
     <img src="{{ path('app_media_cover', {id: offer.id}) }}" alt="" width="640" height="360" loading="lazy">
     <div class="offer-card-body">
         <p class="offer-card-category">{{ offer.category.name }}</p>
-        <h3><a class="stretched-link" href="{{ url }}">{{ offer.title }}</a></h3>
+        <h3><a class="stretched-link" href="{{ path('app_offer_show', {id: offer.id}) }}">{{ offer.title }}</a></h3>
+        <p class="mb-3">{{ include('components/_rating.html.twig') }}</p>
         <p class="offer-card-facts">
             <strong>{{ offer.price|number_format(3, '.', ',') }} TND</strong>
             <span>{{ ux_icon('lucide:clock', {class: 'icon'}) }} {{ offer.durationDays }} {{ offer.durationDays == 1 ? 'day' : 'days' }}</span>

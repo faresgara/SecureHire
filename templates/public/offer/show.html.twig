@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ offer.title }} · SecureHire{% endblock %}
+{% block description %}{{ offer.description|slice(0, 150) }}{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a href="{{ path('app_offer_index') }}">Security audits</a></li>
+                    <li class="breadcrumb-item"><a href="{{ path('app_offer_index', {category: offer.category.slug}) }}">{{ offer.category.name }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ offer.title }}</li>
+                </ol>
+            </nav>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <h1 class="page-title">{{ offer.title }}</h1>
+                    <p>{{ include('components/_rating.html.twig', {reviews: review_count}) }}</p>
+                    <img class="offer-cover" src="{{ path('app_media_cover', {id: offer.id}) }}" alt="" width="1280" height="720">
+                    <p class="reading">{{ offer.description|nl2br }}</p>
+                </div>
+                <div class="col-lg-4">
+                    <aside class="panel offer-summary" aria-label="Summary">
+                        <p class="offer-price">{{ offer.price|number_format(3, '.', ',') }} TND</p>
+                        <dl>
+                            <div><dt>Duration</dt><dd>{{ offer.durationDays }} {{ offer.durationDays == 1 ? 'day' : 'days' }}</dd></div>
+                            <div><dt>Category</dt><dd>{{ offer.category.name }}</dd></div>
+                            <div><dt>Researchers</dt><dd>{{ researchers|length }}</dd></div>
+                        </dl>
+                        <a class="btn btn-outline-primary w-100" href="{{ path('app_media_brochure', {id: offer.id}) }}">{{ ux_icon('lucide:download', {class: 'icon'}) }} Download the brochure</a>
+                    </aside>
+                </div>
+                <section class="col-lg-8" aria-labelledby="researchers">
+                    <h2 class="block-title" id="researchers">Researchers for this audit</h2>
+                    {% if researchers is empty %}
+                        <p class="mb-0">No researcher offers this audit at the moment.</p>
+                    {% else %}
+                        <div class="row g-3">
+                            {% for researcher in researchers %}
+                                <div class="col-sm-6">
+                                    <div class="panel person-card">
+                                        <span class="tile-icon">{{ ux_icon('lucide:shield-check') }}</span>
+                                        <div>
+                                            <h3><a class="stretched-link" href="{{ path('app_researcher_show', {id: researcher.id}) }}">{{ researcher.publicName }}</a></h3>
+                                            <p>{{ researcher.skills }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </section>
+                <section class="col-lg-8" aria-labelledby="reviews">
+                    <h2 class="block-title" id="reviews">Reviews</h2>
+                    {% if review_count == 0 %}
+                        <p class="mb-0">Nobody has reviewed this audit yet.</p>
+                    {% else %}
+                        <ul class="list-unstyled review-list">
+                            {% for review in reviews %}
+                                <li class="panel">
+                                    <p class="stars" role="img" aria-label="{{ review.rating }} out of 5">
+                                        {%- for i in 1..5 %}{{ ux_icon('lucide:star', {class: i <= review.rating ? 'icon star-on' : 'icon'}) }}{% endfor -%}
+                                    </p>
+                                    <p>{{ review.comment|nl2br }}</p>
+                                    {# No name, company or exact day: an attacker must not learn who was tested, and when. #}
+                                    <p class="review-author">Verified client, {{ review.createdAt|date('F Y') }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {{ knp_pagination_render(reviews) }}
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}

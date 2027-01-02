@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Security audits · SecureHire{% endblock %}
+{% block description %}Compare security audits by price, duration and rating.{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <h1 class="page-title">Security audits</h1>
+            <p class="page-lead">Every audit has a fixed price and duration, and is carried out by a researcher we reviewed.</p>
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <button class="btn btn-outline-secondary w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filters" aria-expanded="false" aria-controls="filters">{{ ux_icon('lucide:sliders-horizontal', {class: 'icon'}) }} Filter and sort</button>
+                    <div class="collapse d-lg-block{{ form.vars.submitted and not form.vars.valid ? ' show' }}" id="filters">
+                        <div class="panel mt-3 mt-lg-0">
+                            {{ form_start(form, {action: path('app_offer_index'), attr: {role: 'search'}}) }}
+                                {{ form_widget(form) }}
+                                <button class="btn btn-primary w-100" type="submit">Show audits</button>
+                                {% if search.hasFilters %}
+                                    <a class="btn btn-link w-100" href="{{ path('app_offer_index') }}">Clear the filters</a>
+                                {% endif %}
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    {% set total = offers.totalItemCount %}
+                    <h2 class="results-count">{{ total }} {{ total == 1 ? 'audit' : 'audits' }}</h2>
+                    {% if total == 0 %}
+                        {{ include('components/_empty_state.html.twig', {message: 'No audit matches your search. Try fewer filters.'}) }}
+                    {% else %}
+                        <div class="row g-4">
+                            {% for row in offers %}
+                                <div class="col-sm-6 col-xl-4">{{ include('components/_offer_card.html.twig', row) }}</div>
+                            {% endfor %}
+                        </div>
+                        {{ knp_pagination_render(offers) }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

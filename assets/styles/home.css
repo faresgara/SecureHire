@@ -161,6 +161,36 @@
     letter-spacing: -0.01em;
 }
 
+/* Categories */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categories a {
+    display: block;
+    height: 100%;
+    padding: 1rem 1.25rem;
+    color: var(--sh-muted);
+    text-decoration: none;
+    background-color: #fff;
+    border: 1px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+}
+
+.categories a:hover {
+    border-color: var(--sh-blue);
+}
+
+.categories strong {
+    display: block;
+    color: var(--sh-navy);
+}
+
 /* Steps, joined by a line */
 .steps {
     display: grid;
