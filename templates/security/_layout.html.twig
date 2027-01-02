@@ -1,12 +1,28 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6 col-xl-5">
+    <div class="auth">
+        <aside class="auth-brand">
+            <div class="auth-pitch">
+                <p class="auth-title">Your audits, in one private space.</p>
+                <ul class="list-unstyled mb-0">
+                    {% for icon, text in {
+                        target: 'You decide exactly what may be tested',
+                        activity: 'You follow each step of the mission',
+                        'lock-keyhole': 'Your report stays between you and your researcher',
+                    } %}
+                        <li>{{ ux_icon('lucide:' ~ icon) }} {{ text }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+        <div class="auth-main">
+            <div class="auth-form">
                 {{ include('components/_flashes.html.twig') }}
                 {% block card %}{% endblock %}
             </div>
         </div>
     </div>
 {% endblock %}
+
+{% block footer %}{% endblock %}

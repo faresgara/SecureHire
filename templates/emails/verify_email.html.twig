@@ -2,6 +2,6 @@
 
 {% block content %}
     <p>Please confirm your email address to activate your SecureHire account:</p>
-    <p><a href="{{ url }}">Confirm my email address</a></p>
+    {{ include('emails/_button.html.twig', {url: url, label: 'Confirm my email address'}) }}
     <p>This link works for one hour. If you did not create an account, ignore this message.</p>
 {% endblock %}

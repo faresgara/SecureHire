@@ -3,18 +3,22 @@
 {% block title %}{{ block('heading') }} · SecureHire administration{% endblock %}
 
 {% block body %}
-    <div class="admin d-md-flex">
+    <div class="admin">
         <nav class="admin-sidebar" aria-label="Administration">
-            <ul class="nav nav-pills flex-md-column">
-                {% for route, label in {admin_dashboard: 'Dashboard', admin_offer_index: 'Offers', admin_category_index: 'Categories'} %}
+            <ul class="nav nav-pills">
+                {% for route, item in {
+                    admin_dashboard: {text: 'Dashboard', icon: 'layout-dashboard'},
+                    admin_offer_index: {text: 'Offers', icon: 'package'},
+                    admin_category_index: {text: 'Categories', icon: 'folder'},
+                } %}
                     {% set is_current = (app.current_route ?? '') starts with route|replace({_index: ''}) %}
                     <li class="nav-item">
-                        <a class="nav-link{{ is_current ? ' active' }}" href="{{ path(route) }}"{{ is_current ? ' aria-current="true"' }}>{{ label }}</a>
+                        <a class="nav-link{{ is_current ? ' active' }}" href="{{ path(route) }}"{{ is_current ? ' aria-current="true"' }}>{{ ux_icon('lucide:' ~ item.icon, {class: 'icon'}) }} {{ item.text }}</a>
                     </li>
                 {% endfor %}
             </ul>
         </nav>
-        <div class="admin-content flex-grow-1 p-3 p-lg-4">
+        <div class="admin-content">
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb small">
                     {% block breadcrumb %}
@@ -24,7 +28,7 @@
                 </ol>
             </nav>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <h1 class="h3 mb-0">{% block heading %}{% endblock %}</h1>
+                <h1 class="page-title mb-0">{% block heading %}{% endblock %}</h1>
                 {% block actions %}{% endblock %}
             </div>
             {{ include('components/_flashes.html.twig') }}
@@ -33,3 +37,5 @@
     </div>
     {{ include('components/_confirm_modal.html.twig') }}
 {% endblock %}
+
+{% block footer %}{% endblock %}

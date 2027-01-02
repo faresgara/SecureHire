@@ -12,6 +12,6 @@ final class HomePageTest extends WebTestCase
         $client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Security audits');
+        self::assertSelectorTextContains('h1', 'Find your weak points');
     }
 }

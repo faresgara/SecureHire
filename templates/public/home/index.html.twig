@@ -2,34 +2,134 @@
 
 {% block title %}SecureHire · Book a security audit{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
 {% block body %}
-    <section class="container py-5">
-        {{ include('components/_flashes.html.twig') }}
-        <div class="row">
-            <div class="col-lg-8">
-                <h1 class="display-5 fw-bold">Security audits by vetted researchers</h1>
-                <p class="lead">Choose an audit, define what may be tested, follow the mission and download your report from one private space.</p>
-            </div>
-        </div>
-        <div class="row g-3 mt-3">
-            <div class="col-md-4">
-                <div class="surface h-100">
-                    <h2 class="h5">Book</h2>
-                    <p class="mb-0">Pick an audit that fits your needs and set its exact scope.</p>
+    <section class="hero">
+        <div class="container">
+            {{ include('components/_flashes.html.twig') }}
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6">
+                    <h1>Find your weak points before attackers do.</h1>
+                    <p class="hero-lead">Book a security audit with a vetted researcher. You decide exactly what may be tested, follow each step, and receive a confidential report.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        {% if app.user %}
+                            <a class="btn btn-accent btn-lg" href="{{ path('app_account') }}">Go to my account</a>
+                        {% else %}
+                            <a class="btn btn-accent btn-lg" href="{{ path('app_register') }}">Create an account</a>
+                        {% endif %}
+                        <a class="btn btn-outline-light btn-lg" href="#how-it-works">See how it works</a>
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="surface h-100">
-                    <h2 class="h5">Follow</h2>
-                    <p class="mb-0">See each step of the mission, from request to delivery.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="surface h-100">
-                    <h2 class="h5">Receive</h2>
-                    <p class="mb-0">Download a report that only you and your researcher can open.</p>
+                <div class="col-lg-6">
+                    {{ include('public/home/_mission_preview.html.twig') }}
                 </div>
             </div>
         </div>
     </section>
+
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">From first click to final report</h2>
+            <p class="section-lead">Every mission follows the same four steps, so you always know where you stand.</p>
+            <ol class="steps">
+                {% for step in [
+                    {icon: 'search', title: 'Choose an audit', text: 'Web, mobile, network, cloud or social engineering, each with a fixed price and duration.'},
+                    {icon: 'target', title: 'Set the limits', text: 'List the addresses and applications that may be tested. Anything else is off limits.'},
+                    {icon: 'activity', title: 'Follow the mission', text: 'Your researcher accepts, starts and delivers. Every change of status appears in your space.'},
+                    {icon: 'file-check', title: 'Fix what matters', text: 'Read the findings by severity, each with a recommendation, and download the full report.'},
+                ] %}
+                    <li class="step">
+                        <span class="step-icon">{{ ux_icon('lucide:' ~ step.icon) }}</span>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.text }}</p>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </section>
+
+    <section class="section section-tinted" id="access">
+        <div class="container">
+            <div class="row gy-4 align-items-center">
+                <div class="col-lg-4">
+                    <h2 class="section-title">Who sees what</h2>
+                    <p class="section-lead mb-0">An audit report describes how to break into your systems. Here is who can open it.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="access-table table-responsive" tabindex="0" role="region" aria-label="Access rights for a mission">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><span class="visually-hidden">Information</span></th>
+                                    <th scope="col">You</th>
+                                    <th scope="col">Your researcher</th>
+                                    <th scope="col">Other clients</th>
+                                    <th scope="col">Other researchers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for label, rights in {
+                                    'Mission and scope': ['yes', 'yes', 'no', 'no'],
+                                    'Findings': ['After delivery', 'yes', 'no', 'no'],
+                                    'Final report': ['yes', 'yes', 'no', 'no'],
+                                } %}
+                                    <tr>
+                                        <th scope="row">{{ label }}</th>
+                                        {% for right in rights %}
+                                            <td>
+                                                {% if right == 'yes' %}
+                                                    <span class="access-yes">{{ ux_icon('lucide:check') }}<span class="visually-hidden">Yes</span></span>
+                                                {% elseif right == 'no' %}
+                                                    <span class="access-no">{{ ux_icon('lucide:x') }}<span class="visually-hidden">No</span></span>
+                                                {% else %}
+                                                    {{ right }}
+                                                {% endif %}
+                                            </td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0">SecureHire administrators supervise missions and can step in when one is blocked.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="security">
+        <div class="container">
+            <h2 class="section-title">We protect your data the way we test others</h2>
+            <p class="section-lead">The platform applies the rules our researchers check for.</p>
+            <div class="commitments">
+                {% for item in [
+                    {icon: 'fingerprint', title: 'Reports with a fingerprint', text: 'Each report gets a SHA-256 fingerprint when it is delivered. If a single character changes, it no longer matches.'},
+                    {icon: 'lock-keyhole', title: 'No public file links', text: 'Reports are stored outside the website. Your rights are checked on every download.'},
+                    {icon: 'user-check', title: 'Researchers reviewed first', text: 'Our team reads each application and CV before a researcher can take a mission.'},
+                    {icon: 'smartphone', title: 'Two-step sign-in', text: 'Researchers and administrators confirm each sign-in with a code from their phone.'},
+                    {icon: 'scroll-text', title: 'Sensitive actions recorded', text: 'Sign-ins, downloads and status changes are written to a log that nobody can edit from the site.'},
+                ] %}
+                    <div class="commitment">
+                        {{ ux_icon('lucide:' ~ item.icon, {class: 'commitment-icon'}) }}
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if not app.user %}
+        <section class="closing">
+            <div class="container">
+                <h2>Ready to test your defences?</h2>
+                <p>Create your company account, confirm your email address, and you are in.</p>
+                <a class="btn btn-accent btn-lg" href="{{ path('app_register') }}">Create an account</a>
+            </div>
+        </section>
+    {% endif %}
 {% endblock %}
