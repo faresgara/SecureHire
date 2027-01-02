@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking details · SecureHire{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a href="{{ path('app_cart') }}">Cart</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Booking details</li>
+                </ol>
+            </nav>
+            <h1 class="page-title">{{ line.offer.title }}</h1>
+            <p class="page-lead">{{ line.offer.price|number_format(3, '.', ',') }} TND, {{ line.offer.durationDays }} {{ line.offer.durationDays == 1 ? 'day' : 'days' }} of work</p>
+            <div class="row">
+                <div class="col-lg-8">
+                    {{ include('components/_flashes.html.twig') }}
+                    {{ include('client/_booking_form.html.twig', {submit: 'Save the details', back: path('app_cart')}) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

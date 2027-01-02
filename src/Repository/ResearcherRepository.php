@@ -24,12 +24,24 @@ final class ResearcherRepository extends ServiceEntityRepository
      */
     public function findPublicByOffer(ServicePackage $offer): array
     {
+        return $this->createPublicByOfferQueryBuilder($offer)->getQuery()->getResult();
+    }
+
+    public function findPublicForOffer(int $id, ServicePackage $offer): ?Researcher
+    {
+        return $this->createPublicByOfferQueryBuilder($offer)
+            ->andWhere('r.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    public function createPublicByOfferQueryBuilder(ServicePackage $offer): QueryBuilder
+    {
         return $this->createPublicQueryBuilder()
             ->andWhere(':offer MEMBER OF r.packages')
             ->setParameter('offer', $offer)
-            ->orderBy('u.firstName', 'ASC')
-            ->getQuery()
-            ->getResult();
+            ->orderBy('u.firstName', 'ASC');
     }
 
     public function findPublic(int $id): ?Researcher

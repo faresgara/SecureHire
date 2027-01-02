@@ -13,6 +13,7 @@
                     <li class="breadcrumb-item active" aria-current="page">{{ offer.title }}</li>
                 </ol>
             </nav>
+            {{ include('components/_flashes.html.twig') }}
             <div class="row g-4">
                 <div class="col-lg-8">
                     <h1 class="page-title">{{ offer.title }}</h1>
@@ -21,13 +22,21 @@
                     <p class="reading">{{ offer.description|nl2br }}</p>
                 </div>
                 <div class="col-lg-4">
-                    <aside class="panel offer-summary" aria-label="Summary">
+                    <aside class="panel" aria-label="Summary">
                         <p class="offer-price">{{ offer.price|number_format(3, '.', ',') }} TND</p>
-                        <dl>
+                        <dl class="facts">
                             <div><dt>Duration</dt><dd>{{ offer.durationDays }} {{ offer.durationDays == 1 ? 'day' : 'days' }}</dd></div>
                             <div><dt>Category</dt><dd>{{ offer.category.name }}</dd></div>
                             <div><dt>Researchers</dt><dd>{{ researchers|length }}</dd></div>
                         </dl>
+                        {% if is_granted('ROLE_CLIENT') %}
+                            <form class="mb-2" method="post" action="{{ path('app_cart_add', {id: offer.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                                <button class="btn btn-primary w-100" type="submit">{{ ux_icon('lucide:shopping-cart', {class: 'icon'}) }} Add to cart</button>
+                            </form>
+                        {% elseif not app.user %}
+                            <a class="btn btn-primary w-100 mb-2" href="{{ path('app_offer_book', {id: offer.id}) }}">Log in to book</a>
+                        {% endif %}
                         <a class="btn btn-outline-primary w-100" href="{{ path('app_media_brochure', {id: offer.id}) }}">{{ ux_icon('lucide:download', {class: 'icon'}) }} Download the brochure</a>
                     </aside>
                 </div>

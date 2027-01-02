@@ -2,6 +2,7 @@
 
 namespace App\Controller\Public;
 
+use App\Entity\User;
 use App\Form\Model\OfferSearch;
 use App\Form\OfferSearchType;
 use App\Repository\ResearcherRepository;
@@ -13,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/offers', methods: ['GET'])]
 final class OfferController extends AbstractController
@@ -62,5 +64,13 @@ final class OfferController extends AbstractController
                 self::REVIEWS_PER_PAGE,
             ),
         ]);
+    }
+
+    /** Visitors pass here to log in: Symfony remembers this page and brings them back to the offer. */
+    #[Route('/{id}/book', name: 'app_offer_book', requirements: ['id' => Requirement::POSITIVE_INT])]
+    #[IsGranted(User::ROLE_CLIENT)]
+    public function book(int $id): Response
+    {
+        return $this->redirectToRoute('app_offer_show', ['id' => $id]);
     }
 }

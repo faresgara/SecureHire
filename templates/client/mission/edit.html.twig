@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit {{ mission.reference }} · SecureHire{% endblock %}
+
+{% block body %}
+    <div class="workspace">
+        <div class="container">
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a href="{{ path('app_mission_index') }}">My missions</a></li>
+                    <li class="breadcrumb-item"><a href="{{ path('app_mission_show', {id: mission.id}) }}">{{ mission.reference }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit</li>
+                </ol>
+            </nav>
+            <h1 class="page-title">Edit the mission</h1>
+            <p class="page-lead">{{ mission.package.title }}. You can change it until a researcher accepts it.</p>
+            <div class="row">
+                <div class="col-lg-8">{{ include('client/_booking_form.html.twig', {submit: 'Save changes', back: path('app_mission_show', {id: mission.id})}) }}</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
