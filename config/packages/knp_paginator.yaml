@@ -1,0 +1,6 @@
+# Sorting and filtering through the URL are removed in src/Kernel.php
+knp_paginator:
+    default_options:
+        page_out_of_range: fix
+    template:
+        pagination: '@KnpPaginator/Pagination/bootstrap_v5_pagination.html.twig'

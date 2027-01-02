@@ -1,0 +1,17 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block breadcrumb %}
+    {{ parent() }}
+    <li class="breadcrumb-item"><a href="{{ path('admin_category_index') }}">Categories</a></li>
+{% endblock %}
+{% block heading %}{{ category.id ? 'Edit a category' : 'Add a category' }}{% endblock %}
+
+{% block content %}
+    <div class="form-column">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-link" href="{{ path('admin_category_index') }}">Cancel</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

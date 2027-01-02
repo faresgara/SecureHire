@@ -69,3 +69,44 @@ h3 {
 .nav-pills {
     --bs-nav-pills-link-active-bg: var(--sh-blue);
 }
+
+/* Administration */
+.admin {
+    min-height: 100%;
+}
+
+.admin-sidebar {
+    flex: 0 0 14rem;
+    padding: 1rem;
+    background-color: #1b2a4a;
+}
+
+.admin-sidebar .nav-link {
+    color: #fff;
+}
+
+.admin-sidebar .nav-link:hover:not(.active) {
+    background-color: rgb(255 255 255 / 10%);
+}
+
+.admin-sidebar :focus-visible {
+    outline-color: #fff;
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+.form-column {
+    max-width: 40rem;
+}
+
+.cover-thumb {
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+/* Keeps visually hidden labels inside the scrolling area instead of widening the page. */
+.table-responsive {
+    position: relative;
+}

@@ -9,6 +9,9 @@
                 {% set links = app.user
                     ? {app_home: 'Home', app_account: 'My account'}
                     : {app_home: 'Home', app_login: 'Log in', app_register: 'Create an account'} %}
+                {% if is_granted('ROLE_ADMIN') %}
+                    {% set links = {admin_dashboard: 'Administration'}|merge(links) %}
+                {% endif %}
                 {% for route, label in links %}
                     {% set is_current = app.current_route == route %}
                     <li class="nav-item">

@@ -11,7 +11,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
-#[UniqueEntity('slug', message: 'This slug is already used.')]
+#[UniqueEntity('slug', message: 'A category with this name already exists.', errorPath: 'name')]
 class Category
 {
     #[ORM\Id]
@@ -25,7 +25,7 @@ class Category
     private ?string $name = null;
 
     #[ORM\Column(length: 120, unique: true)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(message: 'The name needs at least one letter or digit.')]
     #[Assert\Length(max: 120)]
     #[Assert\Regex('/^[a-z0-9]+(-[a-z0-9]+)*$/D', message: 'Use only lower-case letters, digits and single hyphens.')]
     private ?string $slug = null;

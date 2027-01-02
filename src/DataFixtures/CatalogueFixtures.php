@@ -7,9 +7,14 @@ use App\Entity\Researcher;
 use App\Entity\ServicePackage;
 use App\Entity\User;
 use App\Enum\ResearcherStatus;
+use App\Enum\StorageFolder;
+use App\Service\FileStorage;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\File\File;
 
 final class CatalogueFixtures extends Fixture implements DependentFixtureInterface
 {
@@ -49,15 +54,28 @@ final class CatalogueFixtures extends Fixture implements DependentFixtureInterfa
         [ResearcherStatus::Suspended, 'Web applications, networks', 'CEH', [1, 5]],
     ];
 
+    public function __construct(
+        private readonly FileStorage $storage,
+        private readonly Filesystem $filesystem,
+        #[Autowire('%app.storage_dir%')]
+        private readonly string $storageDir,
+        #[Autowire('%kernel.project_dir%/fixtures-files')]
+        private readonly string $samplesDir,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
+        // The database was just emptied, so the files of the previous demo belong to nobody.
+        $this->filesystem->remove($this->storageDir);
+
         $packages = [];
         foreach (self::CATEGORIES as [$name, $slug, $description, $offers]) {
             $category = (new Category())->setName($name)->setSlug($slug)->setDescription($description);
             $manager->persist($category);
 
             foreach ($offers as [$title, $text, $price, $days, $active]) {
-                // The image and brochure files themselves arrive with the upload service in Phase 3.
+                $number = \count($packages);
                 $package = (new ServicePackage())
                     ->setCategory($category)
                     ->setTitle($title)
@@ -65,10 +83,10 @@ final class CatalogueFixtures extends Fixture implements DependentFixtureInterfa
                     ->setPrice($price)
                     ->setDurationDays($days)
                     ->setIsActive($active)
-                    ->setImageFilename('demo-cover.jpg')
-                    ->setBrochureFilename('demo-brochure.pdf');
+                    ->setImageFilename($this->storage->storeImage($this->sample("cover-$number.jpg"), StorageFolder::Covers)->filename)
+                    ->setBrochureFilename($this->storage->storePdf($this->sample("brochure-$number.pdf"), StorageFolder::Brochures)->filename);
                 $manager->persist($package);
-                $this->addReference('package-'.\count($packages), $package);
+                $this->addReference('package-'.$number, $package);
                 $packages[] = $package;
             }
         }
@@ -81,7 +99,7 @@ final class CatalogueFixtures extends Fixture implements DependentFixtureInterfa
                 ->setBio(sprintf('%s is a security researcher. Main areas: %s.', $user->getFullName(), lcfirst($skills)))
                 ->setSkills($skills)
                 ->setCertifications($certifications)
-                ->setCvFilename('demo-cv.pdf')
+                ->setCvFilename($this->storage->storePdf($this->sample('cv.pdf'), StorageFolder::Cvs)->filename)
                 ->setStatus($status);
             foreach ($offered as $index) {
                 $researcher->addPackage($packages[$index]);
@@ -91,6 +109,11 @@ final class CatalogueFixtures extends Fixture implements DependentFixtureInterfa
         }
 
         $manager->flush();
+    }
+
+    private function sample(string $name): File
+    {
+        return new File($this->samplesDir.'/'.$name);
     }
 
     public function getDependencies(): array
